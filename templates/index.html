@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبض بورس | تحلیل بازار سرمایه</title>
+
+<style>
+• {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: Tahoma, Arial, sans-serif;
+background: #0b1220;
+color: #e8edf7;
+line-height: 1.9;
+}
+
+header {
+background: linear-gradient(120deg,#102b50,#174c70);
+padding: 28px 7%;
+border-bottom: 1px solid #285477;
+}
+
+header h1 {
+font-size: 30px;
+color: #63d5c5;
+}
+
+header p {
+color: #c2d5e5;
+margin-top: 5px;
+}
+
+nav {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+margin-top: 20px;
+}
+
+nav button {
+background: #183b5b;
+color: white;
+border: 1px solid #37617e;
+padding: 10px 20px;
+border-radius: 9px;
+cursor: pointer;
+font-family: inherit;
+}
+
+nav button:hover,
+nav button.active {
+background: #167e83;
+}
+
+.container {
+max-width: 1150px;
+margin: 35px auto;
+padding: 0 18px;
+}
+
+.section {
+display: none;
+}
+
+.section.active {
+display: block;
+}
+
+.card {
+background: #141f31;
+border: 1px solid #25364c;
+border-radius: 15px;
+padding: 24px;
+margin-bottom: 22px;
+}
+
+h2 {
+color: #63d5c5;
+margin-bottom: 15px;
+font-size: 22px;
+}
+
+h3 {
+color: #9bded7;
+margin: 15px 0 8px;
+}
+
+p {
+color: #c5d0df;
+}
+
+.form-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+gap: 15px;
+margin-top: 18px;
+}
+
+label {
+display: block;
+margin-bottom: 5px;
+color: #b8c8d9;
+}
+
+select, input {
+width: 100%;
+padding: 12px;
+border-radius: 8px;
+border: 1px solid #3b5068;
+background: #0c1727;
+color: white;
+font-family: inherit;
+}
+
+.action {
+background: #159b91;
+color: white;
+border: none;
+padding: 12px 22px;
+border-radius: 8px;
+cursor: pointer;
+font-family: inherit;
+margin-top: 20px;
+}
+
+.action:hover {
+background: #117b75;
+}
+
+.notice {
+background: #292b27;
+border-right: 4px solid #e4ad55;
+padding: 15px;
+border-radius: 8px;
+color: #f0d7a8;
+margin-top: 18px;
+}
+
+.company-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+gap: 18px;
+margin-top: 18px;
+}
+
+.company {
+background: #101b2c;
+border: 1px solid #30445c;
+border-radius: 12px;
+padding: 20px;
+}
+
+.company strong {
+color: #63d5c5;
+font-size: 19px;
+}
+
+footer {
+text-align: center;
+color: #8293a8;
+padding: 30px;
+border-top: 1px solid #25364c;
+margin-top: 50px;
+font-size: 13px;
+}
+
+@media(max-width:600px) {
+header h1 {
+font-size: 24px;
+}
+
+.card {
+padding: 17px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>نبض بورس</h1>
+<p>بررسی رفتار معاملاتی و عملکرد اقتصادی گروه‌های دارویی و سیمان</p>
+
+<nav>
+<button class="active" onclick="showSection('statistics',this)">
+اطلاعات آماری
+</button>
+
+<button onclick="showSection('companies',this)">
+تاریخچه و تحلیل شرکت‌ها
+</button>
+
+<button onclick="showSection('about',this)">
+درباره پروژه
+</button>
+</nav>
+</header>
+
+<main class="container">
+
+<section id="statistics" class="section active">
+
+<div class="card">
+<h2>بررسی اطلاعات آماری</h2>
+
+<p>
+در این قسمت می‌توان نماد شرکت و بازه زمانی مورد بررسی را
+انتخاب کرد تا اطلاعات معاملاتی و مالی آن بررسی شود.
+</p>
+
+<div class="form-grid">
+
+<div>
+<label for="group">گروه صنعتی</label>
+<select id="group" onchange="updateSymbols()">
+<option value="cement">گروه سیمان</option>
+<option value="pharma">گروه دارویی</option>
+</select>
+</div>
+
+<div>
+<label for="symbol">نماد شرکت</label>
+<select id="symbol">
+<option value="ستران">ستران - سیمان تهران</option>
+</select>
+</div>
+
+<div>
+<label for="startYear">سال شروع</label>
+<select id="startYear">
+<option value="1399">۱۳۹۹</option>
+<option value="1400">۱۴۰۰</option>
+<option value="1401">۱۴۰۱</option>
+<option value="1402">۱۴۰۲</option>
+<option value="1403">۱۴۰۳</option>
+<option value="1404">۱۴۰۴</option>
+</select>
+</div>
+
+<div>
+<label for="endYear">سال پایان</label>
+<select id="endYear">
+<option value="1404">۱۴۰۴</option>
+<option value="1403">۱۴۰۳</option>
+<option value="1402">۱۴۰۲</option>
+<option value="1401">۱۴۰۱</option>
+<option value="1400">۱۴۰۰</option>
+<option value="1399">۱۳۹۹</option>
+</select>
+</div>
+
+</div>
+
+<button class="action" onclick="requestData()">
+بررسی اطلاعات
+</button>
+
+<div id="result" class="notice">
+برای مشاهده وضعیت داده‌ها، نماد و بازه زمانی را انتخاب کنید.
+</div>
+</div>
+
+<div class="card">
+<h2>شاخص‌های مورد بررسی</h2>
+
+<div class="company-grid">
+
+<div class="company">
+<h3>قیمت سهام</h3>
+<p>بررسی روند تغییر قیمت سهم در دوره زمانی انتخاب‌شده.</p>
+</div>
+
+<div class="company">
+<h3>حجم معاملات</h3>
+<p>بررسی تعداد سهام معامله‌شده در بازار.</p>
+</div>
+
+<div class="company">
+<h3>ارزش معاملات</h3>
+<p>بررسی ارزش ریالی معاملات انجام‌شده برای نماد.</p>
+</div>
+
+<div class="company">
+<h3>درآمد عملیاتی</h3>
+<p>بررسی درآمد فروش شرکت بر اساس صورت‌های مالی.</p>
+</div>
+
+<div class="company">
+<h3>درصد تغییرات</h3>
+<p>بررسی میزان تغییر شاخص‌های مالی و معاملاتی.</p>
+</div>
+
+<div class="company">
+<h3>مقایسه عملکرد</h3>
+<p>مقایسه عملکرد شرکت‌ها در دوره‌های مختلف.</p>
+</div>
+
+</div>
+
+<div class="notice">
+توجه: ارزش معاملات سهام در بورس با درآمد فروش شرکت متفاوت است
+و این دو شاخص به‌صورت جداگانه بررسی می‌شوند.
+</div>
+</div>
+
+</section>
+
+<section id="companies" class="section">
+
+<div class="card">
+<h2>تاریخچه و وضعیت شرکت‌ها</h2>
+
+<p>
+در این بخش، شرکت‌های منتخب از دو گروه دارویی و سیمان
+از نظر سابقه فعالیت، محصولات، وضعیت بازار و عوامل
+مؤثر بر عملکرد اقتصادی بررسی می‌شوند.
+</p>
+
+<div class="company-grid">
+
+<div class="company">
+<strong>ستران</strong>
+<h3>شرکت سیمان تهران</h3>
+<p>
+بررسی تاریخچه تأسیس، ظرفیت تولید، محصولات،
+وضعیت فروش، رقبا و عوامل مؤثر بر سودآوری.
+</p>
+</div>
+
+<div class="company">
+<strong>دروز</strong>
+<h3>داروسازی روزدارو</h3>
+<p>
+بررسی تاریخچه فعالیت، محصولات دارویی،
+وضعیت تولید و فروش، رقبا و شرایط بازار دارو.
+</p>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<h2>عوامل مؤثر بر عملکرد اقتصادی</h2>
+
+<div class="company-grid">
+
+<div class="company">
+<h3>عوامل تولید</h3>
+<p>هزینه مواد اولیه، انرژی، نیروی انسانی و ظرفیت تولید.</p>
+</div>
+
+<div class="company">
+<h3>عوامل بازار</h3>
+<p>عرضه و تقاضا، رقابت، قیمت محصولات و شرایط فروش.</p>
+</div>
+
+<div class="company">
+<h3>عوامل اقتصادی</h3>
+<p>تورم، نرخ ارز، سیاست‌های اقتصادی و هزینه‌های تأمین مالی.</p>
+</div>
+
+<div class="company">
+<h3>ریسک‌ها و فرصت‌ها</h3>
+<p>تغییر مقررات، توسعه بازار، سرمایه‌گذاری و شرایط صنعت.</p>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<section id="about" class="section">
+
+<div class="card">
+<h2>درباره نبض بورس</h2>
+
+<p>
+نبض بورس یک پروژه پژوهشی با هدف بررسی رفتار معاملاتی
+و عملکرد مالی و اقتصادی شرکت‌های فعال در دو گروه
+دارویی و سیمان در بورس اوراق بهادار ایران است.
+</p>
+
+<h3>اهداف پروژه</h3>
+
+<p>
+شناخت بهتر بازار سرمایه، بررسی روند معاملات،
+مقایسه عملکرد شرکت‌ها و آشنایی با عوامل مؤثر
+بر وضعیت اقتصادی صنایع مختلف.
+</p>
+
+<h3>منابع اطلاعاتی مورد نظر</h3>
+
+<p>
+شرکت مدیریت فناوری بورس تهران (TSETMC)،
+سامانه جامع اطلاع‌رسانی ناشران (کدال) و
+گزارش‌های رسمی شرکت‌ها.
+</p>
+
+<div class="notice">
+اطلاعات آماری این سامانه پس از اتصال و بررسی منابع رسمی
+نمایش داده خواهند شد.
+</div>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+نبض بورس | پروژه بررسی بازار سرمایه ایران
+<br>
+تحلیل گروه‌های دارویی و سیمان
+</footer>
+
+<script>
+
+function showSection(id, button) {
+document.querySelectorAll('.section').forEach(section => {
+section.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('nav button').forEach(btn => {
+btn.classList.remove('active');
+});
+
+button.classList.add('active');
+}
+
+function updateSymbols() {
+const group = document.getElementById('group').value;
+const symbol = document.getElementById('symbol');
+
+symbol.innerHTML = '';
+
+const options = group === 'cement'
+? [
+['ستران', 'ستران - سیمان تهران']
+]
+: [
+['دروز', 'دروز - داروسازی روزدارو']
+];
+
+options.forEach(item => {
+const option = document.createElement('option');
+option.value = item[0];
+option.textContent = item[1];
+symbol.appendChild(option);
+});
+}
+
+async function requestData() {
+const symbol = document.getElementById('symbol').value;
+const start = document.getElementById('startYear').value;
+const end = document.getElementById('endYear').value;
+const result = document.getElementById('result');
+
+if (Number(start) > Number(end)) {
+result.textContent = 'سال شروع نمی‌تواند بعد از سال پایان باشد.';
+return;
+}
+
+result.textContent = 'در حال بررسی وضعیت اتصال به منبع داده...';
+
+try {
+const response = await fetch('/api/market-data');
+const data = await response.json();
+
+if (!response.ok || !data.available) {
+result.textContent =
+'اطلاعات واقعی این نماد هنوز به سامانه متصل نشده است. ' +
+'برای جلوگیری از نمایش آمار نادرست، داده‌ای ارائه نمی‌شود.';
+return;
+}
+
+result.textContent = 'اطلاعات دریافت شد.';
+
+} catch (error) {
+result.textContent =
+'ارتباط با سرور برقرار نشد. لطفاً بعداً دوباره تلاش کنید.';
+}
+}
+
+</script>
+
+</body>
+</html>
+
